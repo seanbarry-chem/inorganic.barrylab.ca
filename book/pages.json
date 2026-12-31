@@ -1,0 +1,82 @@
+[
+ {
+  "file": "index.html",
+  "number": null,
+  "title": "Structure and Bonding"
+ },
+ {
+  "file": "chapters/01-elements-and-ions.html",
+  "number": 1,
+  "title": "Elements, Ions, and Oxidation States"
+ },
+ {
+  "file": "chapters/02-naming-complexes.html",
+  "number": 2,
+  "title": "Naming Coordination Compounds"
+ },
+ {
+  "file": "chapters/03-electron-counting.html",
+  "number": 3,
+  "title": "Electron Counting"
+ },
+ {
+  "file": "chapters/04-coordination-geometry.html",
+  "number": 4,
+  "title": "Coordination Number and Geometry"
+ },
+ {
+  "file": "chapters/05-isomerism.html",
+  "number": 5,
+  "title": "Isomerism"
+ },
+ {
+  "file": "chapters/06-thermodynamics.html",
+  "number": 6,
+  "title": "Thermodynamics of Complexes"
+ },
+ {
+  "file": "chapters/07-symmetry.html",
+  "number": 7,
+  "title": "Symmetry and Point Groups"
+ },
+ {
+  "file": "chapters/08-group-theory.html",
+  "number": 8,
+  "title": "Group Theory and Character Tables"
+ },
+ {
+  "file": "chapters/09-crystal-field.html",
+  "number": 9,
+  "title": "Crystal Field Theory"
+ },
+ {
+  "file": "chapters/13-mo-diagrams.html",
+  "number": 10,
+  "title": "Building Molecular Orbital Diagrams"
+ },
+ {
+  "file": "chapters/14-mo-complexes.html",
+  "number": 11,
+  "title": "Molecular Orbitals of Metal Complexes"
+ },
+ {
+  "file": "chapters/15-molecular-motion.html",
+  "number": 12,
+  "title": "Symmetry and Molecular Motion"
+ },
+ {
+  "file": "chapters/16-term-symbols.html",
+  "number": 13,
+  "title": "Microstates and Term Symbols"
+ },
+ {
+  "file": "chapters/17-ligand-field-spectroscopy.html",
+  "number": 14,
+  "title": "Ligand Field Spectroscopy"
+ },
+ {
+  "file": "references.html",
+  "number": null,
+  "title": "References"
+ }
+]

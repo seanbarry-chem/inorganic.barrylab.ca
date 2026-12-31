@@ -1,0 +1,30 @@
+<form id="find" role="search"><label for="q">Find a word or phrase in the book</label>
+<input id="q" name="q" type="search" autocomplete="off" autofocus></form>
+<p id="count" role="status"></p>
+<ol id="hits"></ol>
+<script type="module">
+const q=document.getElementById("q"),count=document.getElementById("count"),hits=document.getElementById("hits");
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[\u2010-\u2013]/g,"-").replace(/[\u2018\u2019]/g,"'");
+const data=(await (await fetch("search.json")).json()).map(d=>({...d,h:norm(d.c+" "+d.s),n:norm(d.t)}));
+function run(){
+  const words=norm(q.value).split(/\s+/).filter(Boolean),phrase=words.join(" ");
+  hits.replaceChildren();count.textContent="";
+  if(phrase.length<2)return;
+  const found=data.map(d=>{
+    if(!words.every(w=>d.h.includes(w)||d.n.includes(w)))return null;
+    return{d,score:(d.h.includes(phrase)?100:0)+(d.n.includes(phrase)?20:0)+words.filter(w=>d.h.includes(w)).length*10+Math.min(d.n.split(words[0]).length,9)};
+  }).filter(Boolean).sort((a,b)=>b.score-a.score);
+  count.textContent=found.length?`${found.length} section${found.length>1?"s":""}`:"Nothing found.";
+  for(const{d}of found.slice(0,40)){
+    const li=document.createElement("li"),a=document.createElement("a"),p=document.createElement("p");
+    a.href=d.u;a.textContent=d.s?`${d.s} (chapter ${d.c})`:d.c;
+    let at=d.n.indexOf(phrase);if(at<0)at=Math.max(0,d.n.indexOf(words[0]));
+    const from=Math.max(0,at-70);p.textContent=(from?"… ":"")+d.t.slice(from,at+130)+" …";
+    li.append(a,p);hits.append(li);
+  }
+}
+q.value=new URLSearchParams(location.search).get("q")||"";
+q.addEventListener("input",()=>{history.replaceState(null,"",q.value?"?q="+encodeURIComponent(q.value):location.pathname);run()});
+document.getElementById("find").addEventListener("submit",e=>{e.preventDefault();run()});
+run();
+</script>
